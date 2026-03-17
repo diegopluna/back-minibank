@@ -1,0 +1,6 @@
+dist/
+.pnpm-store/
+node_modules/
+coverage/
+
+.env
