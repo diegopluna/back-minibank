@@ -6,4 +6,9 @@ export default defineConfig({
     environment: 'node',
     include: ['src/**/*.spec.ts'],
   },
+  resolve: {
+    alias: {
+      '@': './src',
+    },
+  },
 })
