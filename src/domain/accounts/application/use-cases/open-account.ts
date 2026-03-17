@@ -71,13 +71,24 @@ export class OpenAccountUseCase {
       throw new AppError('accounts.email.duplicate', 'Email is already in use.')
     }
 
+    const accountNumber = await this.accountNumberGenerator.next()
+    const accountWithSameNumber =
+      await this.accountsRepository.findByAccountNumber(accountNumber)
+
+    if (accountWithSameNumber) {
+      throw new AppError(
+        'accounts.account-number.duplicate',
+        'Account number is already in use.',
+      )
+    }
+
     const account = Account.create({
       name,
       cpf: normalizedCpf,
       email: normalizedEmail,
       address: Address.create(address),
       hashedPassword: await this.passwordHasher.hash(password),
-      accountNumber: await this.accountNumberGenerator.next(),
+      accountNumber,
       balance: OpenAccountUseCase.OPENING_BONUS,
     })
 
