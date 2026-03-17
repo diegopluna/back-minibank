@@ -59,6 +59,12 @@ describe('Get account statement', () => {
         accountId: account.id,
         type: 'transfer-received',
         amount: Money.create(2500),
+        referenceId: 'transfer-1',
+        counterpart: {
+          accountId: 'account-2',
+          accountNumber: '100001',
+          name: 'Joao Costa',
+        },
         createdAt: new Date('2026-03-17T12:00:00.000Z'),
       }),
     )
@@ -74,6 +80,9 @@ describe('Get account statement', () => {
 
     expect(result.statement).toHaveLength(2)
     expect(result.statement[0]?.type).toBe('transfer-received')
+    expect(result.statement[0]?.referenceId).toBe('transfer-1')
+    expect(result.statement[0]?.counterpart?.accountNumber).toBe('100001')
+    expect(result.statement[0]?.counterpart?.name).toBe('Joao Costa')
     expect(result.statement[1]?.type).toBe('opening-bonus')
     expect(result.statement[1]?.amount.cents).toBe(5000)
   })

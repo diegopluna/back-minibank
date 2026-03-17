@@ -11,6 +11,16 @@ export class InMemoryAccountsRepository extends AccountsRepository {
     return Promise.resolve()
   }
 
+  save(account: Account): Promise<void> {
+    const itemIndex = this.items.findIndex((item) => item.id === account.id)
+
+    if (itemIndex >= 0) {
+      this.items[itemIndex] = account
+    }
+
+    return Promise.resolve()
+  }
+
   findById(id: string): Promise<Account | null> {
     const account = this.items.find((item) => item.id === id)
     return Promise.resolve(account ?? null)

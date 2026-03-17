@@ -1,6 +1,12 @@
 import { Entity } from '@/core/entities/entity.js'
 import { Money } from './value-objects/money.js'
 
+export interface StatementEntryCounterpart {
+  accountId: string
+  accountNumber: string
+  name: string
+}
+
 export interface StatementEntryProps {
   accountId: string
   type:
@@ -9,6 +15,8 @@ export interface StatementEntryProps {
     | 'transfer-received'
     | 'loan-disbursed'
   amount: Money
+  referenceId?: string
+  counterpart?: StatementEntryCounterpart
   createdAt?: Date
 }
 
@@ -23,6 +31,14 @@ export class StatementEntry extends Entity<StatementEntryProps> {
 
   get amount() {
     return this.props.amount
+  }
+
+  get referenceId() {
+    return this.props.referenceId
+  }
+
+  get counterpart() {
+    return this.props.counterpart
   }
 
   get createdAt() {
