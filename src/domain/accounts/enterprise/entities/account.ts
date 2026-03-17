@@ -1,5 +1,6 @@
 import { Entity } from '@/core/entities/entity.js'
 import { AppError } from '@/core/errors/app-error.js'
+import { Address } from './value-objects/address.js'
 import { Cpf } from './value-objects/cpf.js'
 import { Email } from './value-objects/email.js'
 import { Money } from './value-objects/money.js'
@@ -8,6 +9,8 @@ export interface AccountProps {
   name: string
   cpf: Cpf
   email: Email
+  address: Address
+  hashedPassword: string
   accountNumber: string
   balance: Money
 }
@@ -23,6 +26,14 @@ export class Account extends Entity<AccountProps> {
 
   get email() {
     return this.props.email
+  }
+
+  get address() {
+    return this.props.address
+  }
+
+  get hashedPassword() {
+    return this.props.hashedPassword
   }
 
   get accountNumber() {
@@ -49,6 +60,13 @@ export class Account extends Entity<AccountProps> {
       throw new AppError(
         'accounts.account-number.required',
         'Account number is required.',
+      )
+    }
+
+    if (!props.hashedPassword.trim()) {
+      throw new AppError(
+        'accounts.password.required',
+        'Hashed password is required.',
       )
     }
 

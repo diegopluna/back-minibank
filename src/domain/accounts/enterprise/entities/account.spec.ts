@@ -1,4 +1,5 @@
 import { AppError } from '@/core/errors/app-error.js'
+import { Address } from './value-objects/address.js'
 import { Cpf } from './value-objects/cpf.js'
 import { Email } from './value-objects/email.js'
 import { Money } from './value-objects/money.js'
@@ -9,6 +10,15 @@ test('it should create an account with cpf, email and balance as value objects',
     name: 'Maria Silva',
     cpf: Cpf.create('529.982.247-25'),
     email: Email.create('maria@example.com'),
+    address: Address.create({
+      street: 'Rua das Flores',
+      number: '123',
+      neighborhood: 'Centro',
+      city: 'Recife',
+      state: 'PE',
+      zipCode: '50000000',
+    }),
+    hashedPassword: 'hashed:secret123',
     accountNumber: '100000',
     balance: Money.create(5000),
   })
@@ -25,6 +35,15 @@ test('it should reject an account with a short name', () => {
       name: 'Al',
       cpf: Cpf.create('529.982.247-25'),
       email: Email.create('maria@example.com'),
+      address: Address.create({
+        street: 'Rua das Flores',
+        number: '123',
+        neighborhood: 'Centro',
+        city: 'Recife',
+        state: 'PE',
+        zipCode: '50000000',
+      }),
+      hashedPassword: 'hashed:secret123',
       accountNumber: '100000',
       balance: Money.create(5000),
     }),
@@ -35,6 +54,15 @@ test('it should reject an account with a short name', () => {
       name: 'Al',
       cpf: Cpf.create('529.982.247-25'),
       email: Email.create('maria@example.com'),
+      address: Address.create({
+        street: 'Rua das Flores',
+        number: '123',
+        neighborhood: 'Centro',
+        city: 'Recife',
+        state: 'PE',
+        zipCode: '50000000',
+      }),
+      hashedPassword: 'hashed:secret123',
       accountNumber: '100000',
       balance: Money.create(5000),
     }),
@@ -46,6 +74,15 @@ test('it should credit and debit the account balance', () => {
     name: 'Maria Silva',
     cpf: Cpf.create('529.982.247-25'),
     email: Email.create('maria@example.com'),
+    address: Address.create({
+      street: 'Rua das Flores',
+      number: '123',
+      neighborhood: 'Centro',
+      city: 'Recife',
+      state: 'PE',
+      zipCode: '50000000',
+    }),
+    hashedPassword: 'hashed:secret123',
     accountNumber: '100000',
     balance: Money.create(5000),
   })
@@ -61,6 +98,15 @@ test('it should not allow debiting more than the current balance', () => {
     name: 'Maria Silva',
     cpf: Cpf.create('529.982.247-25'),
     email: Email.create('maria@example.com'),
+    address: Address.create({
+      street: 'Rua das Flores',
+      number: '123',
+      neighborhood: 'Centro',
+      city: 'Recife',
+      state: 'PE',
+      zipCode: '50000000',
+    }),
+    hashedPassword: 'hashed:secret123',
     accountNumber: '100000',
     balance: Money.create(5000),
   })
