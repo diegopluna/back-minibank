@@ -5,6 +5,11 @@ import { Money } from '@/domain/accounts/enterprise/entities/value-objects/money
 export interface LoanHistoryEntry {
   type: 'requested' | 'approved' | 'rejected'
   description: string
+  actor?: {
+    role: 'manager'
+    id: string
+    identifier: string
+  }
   createdAt: Date
 }
 
@@ -85,5 +90,58 @@ export class Loan extends Entity<LoanProps> {
       },
       id,
     )
+  }
+
+  approve(actor: { id: string; identifier: string }, approvedAt = new Date()) {
+    if (this.status !== 'pending') {
+      throw new AppError(
+        'loans.decision.already-taken',
+        'Loan decision cannot be changed.',
+      )
+    }
+
+    this.props.status = 'approved'
+    this.props.history.push({
+      type: 'approved',
+      description: 'Loan approved.',
+      actor: {
+        role: 'manager',
+        id: actor.id,
+        identifier: actor.identifier,
+      },
+      createdAt: approvedAt,
+    })
+  }
+
+  reject(
+    actor: { id: string; identifier: string },
+    reason: string,
+    rejectedAt = new Date(),
+  ) {
+    if (this.status !== 'pending') {
+      throw new AppError(
+        'loans.decision.already-taken',
+        'Loan decision cannot be changed.',
+      )
+    }
+
+    if (!reason.trim()) {
+      throw new AppError(
+        'loans.rejection.reason.required',
+        'Rejection reason is required.',
+      )
+    }
+
+    this.props.status = 'rejected'
+    this.props.history.push({
+      type: 'rejected',
+      description: `Loan rejected: ${reason.trim()}`,
+      actor: {
+        role: 'manager',
+        id: actor.id,
+        identifier: actor.identifier,
+      },
+      createdAt: rejectedAt,
+    })
   }
 }

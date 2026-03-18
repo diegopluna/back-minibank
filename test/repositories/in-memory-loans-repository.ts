@@ -9,6 +9,16 @@ export class InMemoryLoansRepository extends LoansRepository {
     return Promise.resolve()
   }
 
+  save(loan: Loan): Promise<void> {
+    const itemIndex = this.items.findIndex((item) => item.id === loan.id)
+
+    if (itemIndex >= 0) {
+      this.items[itemIndex] = loan
+    }
+
+    return Promise.resolve()
+  }
+
   findById(id: string): Promise<Loan | null> {
     const loan = this.items.find((item) => item.id === id)
     return Promise.resolve(loan ?? null)
@@ -20,5 +30,9 @@ export class InMemoryLoansRepository extends LoansRepository {
     )
 
     return Promise.resolve(loan ?? null)
+  }
+
+  findMany(): Promise<Loan[]> {
+    return Promise.resolve([...this.items])
   }
 }
