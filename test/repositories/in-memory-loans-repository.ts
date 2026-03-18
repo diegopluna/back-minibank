@@ -13,4 +13,12 @@ export class InMemoryLoansRepository extends LoansRepository {
     const loan = this.items.find((item) => item.id === id)
     return Promise.resolve(loan ?? null)
   }
+
+  findPendingByAccountId(accountId: string): Promise<Loan | null> {
+    const loan = this.items.find(
+      (item) => item.accountId === accountId && item.status === 'pending',
+    )
+
+    return Promise.resolve(loan ?? null)
+  }
 }
