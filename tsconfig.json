@@ -42,5 +42,10 @@
       "@test/*": ["./test/*"]
     }
   },
-  "include": ["./src/**/*.ts", "test/**/*.ts", "vitest.config.ts"]
+  "include": [
+    "./src/**/*.ts",
+    "test/**/*.ts",
+    "vitest.config.ts",
+    "drizzle.config.ts"
+  ]
 }
