@@ -9,7 +9,10 @@
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "lint": "oxlint --type-aware",
+    "lint:fix": "oxlint --type-aware --fix",
+    "fmt": "oxfmt"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.17",
