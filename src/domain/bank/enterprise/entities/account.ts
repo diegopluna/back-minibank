@@ -3,6 +3,7 @@ import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import { Optional } from '@/core/types/optional'
 
 export interface AccountProps {
+  accountNumber: number
   balance: number
   customerId: UniqueEntityID
   createdAt: Date
@@ -10,20 +11,16 @@ export interface AccountProps {
 }
 
 export class Account extends Entity<AccountProps> {
+  get accountNumber() {
+    return this.props.accountNumber
+  }
+
   get customerId() {
     return this.props.customerId
   }
 
   get balance() {
     return this.props.balance
-  }
-
-  get createdAt() {
-    return this.props.createdAt
-  }
-
-  get updatedAt() {
-    return this.props.updatedAt
   }
 
   private touch() {
