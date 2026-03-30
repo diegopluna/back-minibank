@@ -12,11 +12,12 @@ describe('Create an Account', () => {
   })
 
   it('should be able to create an account', async () => {
-    const { account } = await sut.execute({
+    const result = await sut.execute({
       customerId: new UniqueEntityID(),
       initialBalance: 5000,
     })
 
-    expect(account.balance).toEqual(5000)
+    expect(result.isRight()).toBe(true)
+    expect(result.value.balance).toEqual(5000)
   })
 })
