@@ -10,7 +10,7 @@ export class CreateAccountUseCase {
   constructor(private accountsRepository: AccountsRepository) {}
 
   async execute({ customerId, initialBalance }: CreateAccountUseCaseRequest) {
-    const account = new Account({ balance: initialBalance, customerId })
+    const account = Account.create({ balance: initialBalance, customerId })
 
     await this.accountsRepository.create(account)
     return account
