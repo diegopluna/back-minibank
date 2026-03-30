@@ -1,4 +1,4 @@
-import { Account } from '../entities/account'
+import { Account } from '../../enterprise/entities/account'
 import { AccountsRepository } from '../repositories/accounts-repository'
 import { CreateAccountUseCase } from './create-account'
 
