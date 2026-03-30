@@ -13,6 +13,6 @@ export class CreateAccountUseCase {
     const account = Account.create({ balance: initialBalance, customerId })
 
     await this.accountsRepository.create(account)
-    return account
+    return { account }
   }
 }

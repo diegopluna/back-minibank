@@ -4,7 +4,8 @@
     "types": ["node", "vitest/globals"],
     "rootDir": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "test/*": ["./test/*"]
     },
     "declaration": true,
     "removeComments": true,
