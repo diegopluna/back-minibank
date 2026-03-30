@@ -1,6 +1,5 @@
 import { Account } from '../entities/account'
 import { AccountsRepository } from '../repositories/accounts-repository'
-import { expect, test } from 'vitest'
 import { CreateAccountUseCase } from './create-account'
 
 const fakeAccountsRepository: AccountsRepository = {
