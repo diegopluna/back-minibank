@@ -1,5 +1,6 @@
 import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository'
 import { CreateAccountUseCase } from './create-account'
+import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 
 let inMemoryAccountsRepository: InMemoryAccountsRepository
 let sut: CreateAccountUseCase
@@ -12,7 +13,7 @@ describe('Create an Account', () => {
 
   it('should be able to create an account', async () => {
     const { account } = await sut.execute({
-      customerId: '1',
+      customerId: new UniqueEntityID(),
       initialBalance: 5000,
     })
 

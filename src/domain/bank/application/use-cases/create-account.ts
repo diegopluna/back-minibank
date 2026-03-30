@@ -1,8 +1,9 @@
+import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import { Account } from '../../enterprise/entities/account'
 import { AccountsRepository } from '../repositories/accounts-repository'
 
 interface CreateAccountUseCaseRequest {
-  customerId: string
+  customerId: UniqueEntityID
   initialBalance: number
 }
 

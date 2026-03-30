@@ -2,9 +2,9 @@ import { Entity } from '@/core/entities/entity'
 import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import { Optional } from '@/core/types/optional'
 
-interface AccountProps {
+export interface AccountProps {
   balance: number
-  customerId: string
+  customerId: UniqueEntityID
   createdAt: Date
   updatedAt?: Date
 }
