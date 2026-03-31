@@ -14,8 +14,28 @@ export interface LoanRequestProps {
 }
 
 export class LoanRequest extends Entity<LoanRequestProps> {
+  get accountId() {
+    return this.props.accountId
+  }
+
   get status() {
     return this.props.status
+  }
+
+  get reason() {
+    return this.props.reason
+  }
+
+  get requestedAt() {
+    return this.props.requestedAt
+  }
+
+  get reviewedAt() {
+    return this.props.reviewedAt
+  }
+
+  get amount() {
+    return this.props.amount
   }
 
   approve() {
