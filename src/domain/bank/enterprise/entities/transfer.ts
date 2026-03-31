@@ -18,6 +18,14 @@ export class Transfer extends Entity<TransferProps> {
     return this.props.toAccountId
   }
 
+  get amount() {
+    return this.props.amount
+  }
+
+  get createdAt() {
+    return this.props.createdAt
+  }
+
   static create(
     props: Optional<TransferProps, 'createdAt'>,
     id?: UniqueEntityID,
