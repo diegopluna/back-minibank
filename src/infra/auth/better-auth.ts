@@ -1,7 +1,7 @@
 import { betterAuth } from 'better-auth'
 import { prismaAdapter } from '@better-auth/prisma-adapter'
 import { admin, bearer, username } from 'better-auth/plugins'
-import { PrismaService } from './prisma/prisma.service.js'
+import { PrismaService } from '../prisma/prisma.service.js'
 
 const prisma = new PrismaService()
 
