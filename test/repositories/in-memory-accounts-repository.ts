@@ -7,4 +7,25 @@ export class InMemoryAccountsRepository implements AccountsRepository {
   async create(account: Account) {
     this.items.push(account)
   }
+
+  async save(account: Account) {
+    const index = this.items.findIndex(
+      (item) => item.id.toString() === account.id.toString(),
+    )
+    this.items[index] = account
+  }
+
+  async findByAccountNumber(accountNumber: number) {
+    return (
+      this.items.find((item) => item.accountNumber === accountNumber) ?? null
+    )
+  }
+
+  async findById(id: string) {
+    return this.items.find((item) => item.id.toString() === id) ?? null
+  }
+
+  async getNextAccountNumber() {
+    return this.items.length + 1
+  }
 }

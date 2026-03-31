@@ -4,7 +4,7 @@ import { Cpf } from './value-objects/cpf'
 import { Email } from './value-objects/email'
 import { Optional } from '@/core/types/optional'
 
-interface CustomerProps {
+export interface CustomerProps {
   name: string
   cpf: Cpf
   address: string
@@ -24,6 +24,10 @@ export class Customer extends Entity<CustomerProps> {
 
   get email() {
     return this.props.email
+  }
+
+  get address() {
+    return this.props.address
   }
 
   static create(

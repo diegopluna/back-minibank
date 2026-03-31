@@ -2,4 +2,8 @@ import { Account } from '../../enterprise/entities/account'
 
 export interface AccountsRepository {
   create(account: Account): Promise<void>
+  save(account: Account): Promise<void>
+  findById(id: string): Promise<Account | null>
+  findByAccountNumber(accountNumber: number): Promise<Account | null>
+  getNextAccountNumber(): Promise<number>
 }
