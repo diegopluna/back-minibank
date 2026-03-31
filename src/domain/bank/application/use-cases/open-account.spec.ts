@@ -1,5 +1,5 @@
 import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository'
-import { CreateAccountUseCase } from './open-account'
+import { OpenAccountUseCase } from './open-account'
 import { InMemoryCustomersRepository } from 'test/repositories/in-memory-customers-repository'
 import { makeCustomer } from 'test/factories/make-customer'
 import { Email } from '../../enterprise/entities/value-objects/email'
@@ -10,13 +10,13 @@ import { EmailAlreadyInUse } from './errors/email-already-in-use'
 
 let inMemoryCustomersRepository: InMemoryCustomersRepository
 let inMemoryAccountsRepository: InMemoryAccountsRepository
-let sut: CreateAccountUseCase
+let sut: OpenAccountUseCase
 
 describe('Open an Account', () => {
   beforeEach(() => {
     inMemoryCustomersRepository = new InMemoryCustomersRepository()
     inMemoryAccountsRepository = new InMemoryAccountsRepository()
-    sut = new CreateAccountUseCase(
+    sut = new OpenAccountUseCase(
       inMemoryCustomersRepository,
       inMemoryAccountsRepository,
     )

@@ -20,7 +20,7 @@ type OpenAccountUseCaseResponse = Either<
   { account: Account; customer: Customer }
 >
 
-export class CreateAccountUseCase {
+export class OpenAccountUseCase {
   constructor(
     private customersRepository: CustomersRepository,
     private accountsRepository: AccountsRepository,
