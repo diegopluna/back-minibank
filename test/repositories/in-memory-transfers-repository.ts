@@ -7,4 +7,12 @@ export class InMemoryTransfersRepository implements TransfersRepository {
   async create(transfer: Transfer) {
     this.items.push(transfer)
   }
+
+  async findManyByAccountId(accountId: string) {
+    return this.items.filter(
+      (item) =>
+        item.fromAccountId.toString() === accountId ||
+        item.toAccountId.toString() === accountId,
+    )
+  }
 }

@@ -10,6 +10,14 @@ export interface TransferProps {
 }
 
 export class Transfer extends Entity<TransferProps> {
+  get fromAccountId() {
+    return this.props.fromAccountId
+  }
+
+  get toAccountId() {
+    return this.props.toAccountId
+  }
+
   static create(
     props: Optional<TransferProps, 'createdAt'>,
     id?: UniqueEntityID,
