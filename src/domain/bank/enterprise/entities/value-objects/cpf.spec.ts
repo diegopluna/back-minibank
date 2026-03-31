@@ -1,4 +1,4 @@
-import { Cpf } from './cpf'
+import { Cpf } from './cpf.js'
 
 describe('Cpf', () => {
   it('should create a cpf from a valid formatted value', () => {

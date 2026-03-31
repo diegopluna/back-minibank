@@ -1,6 +1,6 @@
-import { Entity } from '@/core/entities/entity'
-import { UniqueEntityID } from '@/core/entities/unique-entity-id'
-import { Optional } from '@/core/types/optional'
+import { Entity } from '@/core/entities/entity.js'
+import { UniqueEntityID } from '@/core/entities/unique-entity-id.js'
+import { Optional } from '@/core/types/optional.js'
 
 export type LoanStatus = 'PENDING' | 'APPROVED' | 'REJECTED'
 

@@ -1,4 +1,4 @@
-import { Transfer } from '../../enterprise/entities/transfer'
+import { Transfer } from '../../enterprise/entities/transfer.js'
 
 export interface TransfersRepository {
   create(transfer: Transfer): Promise<void>

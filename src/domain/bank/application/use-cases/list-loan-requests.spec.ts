@@ -1,12 +1,12 @@
-import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository'
-import { InMemoryCustomersRepository } from 'test/repositories/in-memory-customers-repository'
-import { InMemoryLoanRequestsRepository } from 'test/repositories/in-memory-loan-requests-repository'
-import { makeAccount } from 'test/factories/make-account'
-import { makeCustomer } from 'test/factories/make-customer'
-import { makeLoanRequest } from 'test/factories/make-loan-request'
-import { ListLoanRequestsUseCase } from './list-loan-requests'
-import { Cpf } from '../../enterprise/entities/value-objects/cpf'
-import { Email } from '../../enterprise/entities/value-objects/email'
+import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository.js'
+import { InMemoryCustomersRepository } from 'test/repositories/in-memory-customers-repository.js'
+import { InMemoryLoanRequestsRepository } from 'test/repositories/in-memory-loan-requests-repository.js'
+import { makeAccount } from 'test/factories/make-account.js'
+import { makeCustomer } from 'test/factories/make-customer.js'
+import { makeLoanRequest } from 'test/factories/make-loan-request.js'
+import { ListLoanRequestsUseCase } from './list-loan-requests.js'
+import { Cpf } from '../../enterprise/entities/value-objects/cpf.js'
+import { Email } from '../../enterprise/entities/value-objects/email.js'
 
 let inMemoryLoanRequestsRepository: InMemoryLoanRequestsRepository
 let inMemoryAccountsRepository: InMemoryAccountsRepository

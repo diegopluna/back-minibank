@@ -1,4 +1,4 @@
-import { Customer } from '../../enterprise/entities/customer'
+import { Customer } from '../../enterprise/entities/customer.js'
 
 export interface CustomersRepository {
   create(customer: Customer): Promise<void>

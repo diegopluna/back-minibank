@@ -1,12 +1,12 @@
-import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository'
-import { OpenAccountUseCase } from './open-account'
-import { InMemoryCustomersRepository } from 'test/repositories/in-memory-customers-repository'
-import { makeCustomer } from 'test/factories/make-customer'
-import { Email } from '../../enterprise/entities/value-objects/email'
+import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository.js'
+import { OpenAccountUseCase } from './open-account.js'
+import { InMemoryCustomersRepository } from 'test/repositories/in-memory-customers-repository.js'
+import { makeCustomer } from 'test/factories/make-customer.js'
+import { Email } from '../../enterprise/entities/value-objects/email.js'
 import { faker } from '@faker-js/faker'
-import { CPFAlreadyInUse } from './errors/cpf-already-in-use'
-import { Cpf } from '../../enterprise/entities/value-objects/cpf'
-import { EmailAlreadyInUse } from './errors/email-already-in-use'
+import { CPFAlreadyInUse } from './errors/cpf-already-in-use.js'
+import { Cpf } from '../../enterprise/entities/value-objects/cpf.js'
+import { EmailAlreadyInUse } from './errors/email-already-in-use.js'
 
 let inMemoryCustomersRepository: InMemoryCustomersRepository
 let inMemoryAccountsRepository: InMemoryAccountsRepository

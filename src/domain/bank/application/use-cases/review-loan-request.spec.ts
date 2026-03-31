@@ -1,10 +1,10 @@
-import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository'
-import { InMemoryLoanRequestsRepository } from 'test/repositories/in-memory-loan-requests-repository'
-import { makeAccount } from 'test/factories/make-account'
-import { makeLoanRequest } from 'test/factories/make-loan-request'
-import { ReviewLoanRequestUseCase } from './review-loan-request'
-import { LoanRequestNotFoundError } from './errors/loan-request-not-found-error'
-import { LoanRequestAlreadyReviewedError } from './errors/loan-request-already-reviewed-error'
+import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository.js'
+import { InMemoryLoanRequestsRepository } from 'test/repositories/in-memory-loan-requests-repository.js'
+import { makeAccount } from 'test/factories/make-account.js'
+import { makeLoanRequest } from 'test/factories/make-loan-request.js'
+import { ReviewLoanRequestUseCase } from './review-loan-request.js'
+import { LoanRequestNotFoundError } from './errors/loan-request-not-found-error.js'
+import { LoanRequestAlreadyReviewedError } from './errors/loan-request-already-reviewed-error.js'
 
 let inMemoryAccountsRepository: InMemoryAccountsRepository
 let inMemoryLoanRequestsRepository: InMemoryLoanRequestsRepository

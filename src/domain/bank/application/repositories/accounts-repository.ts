@@ -1,4 +1,4 @@
-import { Account } from '../../enterprise/entities/account'
+import { Account } from '../../enterprise/entities/account.js'
 
 export interface AccountsRepository {
   create(account: Account): Promise<void>

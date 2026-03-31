@@ -1,10 +1,10 @@
-import { Either, left, right } from '@/core/either'
-import { AccountsRepository } from '../repositories/accounts-repository'
-import { CustomersRepository } from '../repositories/customers-repository'
-import { LoanRequestsRepository } from '../repositories/loan-requests-repository'
-import { LoanStatus } from '../../enterprise/entities/loan-request'
-import { AccountNotFoundError } from './errors/account-not-found-error'
-import { CustomerNotFoundError } from './errors/customer-not-found-error'
+import { Either, left, right } from '@/core/either.js'
+import { AccountsRepository } from '../repositories/accounts-repository.js'
+import { CustomersRepository } from '../repositories/customers-repository.js'
+import { LoanRequestsRepository } from '../repositories/loan-requests-repository.js'
+import { LoanStatus } from '../../enterprise/entities/loan-request.js'
+import { AccountNotFoundError } from './errors/account-not-found-error.js'
+import { CustomerNotFoundError } from './errors/customer-not-found-error.js'
 
 interface ListLoanRequestsUseCaseRequest {
   status?: LoanStatus

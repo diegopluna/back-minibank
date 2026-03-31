@@ -1,6 +1,6 @@
-import { Either, left, right } from '@/core/either'
-import { AccountsRepository } from '../repositories/accounts-repository'
-import { AccountNotFoundError } from './errors/account-not-found-error'
+import { Either, left, right } from '@/core/either.js'
+import { AccountsRepository } from '../repositories/accounts-repository.js'
+import { AccountNotFoundError } from './errors/account-not-found-error.js'
 
 interface GetAccountBalanceUseCaseRequest {
   accountNumber: number

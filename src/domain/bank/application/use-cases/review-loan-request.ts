@@ -1,10 +1,10 @@
-import { Either, left, right } from '@/core/either'
-import { AccountsRepository } from '../repositories/accounts-repository'
-import { LoanRequestsRepository } from '../repositories/loan-requests-repository'
-import { LoanRequest } from '../../enterprise/entities/loan-request'
-import { AccountNotFoundError } from './errors/account-not-found-error'
-import { LoanRequestAlreadyReviewedError } from './errors/loan-request-already-reviewed-error'
-import { LoanRequestNotFoundError } from './errors/loan-request-not-found-error'
+import { Either, left, right } from '@/core/either.js'
+import { AccountsRepository } from '../repositories/accounts-repository.js'
+import { LoanRequestsRepository } from '../repositories/loan-requests-repository.js'
+import { LoanRequest } from '../../enterprise/entities/loan-request.js'
+import { AccountNotFoundError } from './errors/account-not-found-error.js'
+import { LoanRequestAlreadyReviewedError } from './errors/loan-request-already-reviewed-error.js'
+import { LoanRequestNotFoundError } from './errors/loan-request-not-found-error.js'
 
 interface ReviewLoanRequestUseCaseRequest {
   loanRequestId: string

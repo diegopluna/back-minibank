@@ -1,11 +1,11 @@
-import { Either, left, right } from '@/core/either'
-import { AccountsRepository } from '../repositories/accounts-repository'
-import { TransfersRepository } from '../repositories/transfers-repository'
-import { Transfer } from '../../enterprise/entities/transfer'
-import { InvalidTransferAmountError } from './errors/invalid-transfer-amount-error'
-import { CannotTransferToSameAccountError } from './errors/cannot-transfer-to-same-account-error'
-import { AccountNotFoundError } from './errors/account-not-found-error'
-import { InsufficientBalanceError } from './errors/insufficient-balance-error'
+import { Either, left, right } from '@/core/either.js'
+import { AccountsRepository } from '../repositories/accounts-repository.js'
+import { TransfersRepository } from '../repositories/transfers-repository.js'
+import { Transfer } from '../../enterprise/entities/transfer.js'
+import { InvalidTransferAmountError } from './errors/invalid-transfer-amount-error.js'
+import { CannotTransferToSameAccountError } from './errors/cannot-transfer-to-same-account-error.js'
+import { AccountNotFoundError } from './errors/account-not-found-error.js'
+import { InsufficientBalanceError } from './errors/insufficient-balance-error.js'
 
 interface TransferBetweenAccountsRequest {
   fromAccountNumber: number

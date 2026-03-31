@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
-    "module": "CommonJS",
+    "module": "NodeNext",
+    "moduleResolution": "nodenext",
     "types": ["node", "vitest/globals"],
     "rootDir": ".",
     "paths": {

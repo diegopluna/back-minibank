@@ -1,8 +1,8 @@
 import { faker } from '@faker-js/faker'
-import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository'
-import { makeAccount } from 'test/factories/make-account'
-import { GetAccountBalanceUseCase } from './get-account-balance'
-import { AccountNotFoundError } from './errors/account-not-found-error'
+import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository.js'
+import { makeAccount } from 'test/factories/make-account.js'
+import { GetAccountBalanceUseCase } from './get-account-balance.js'
+import { AccountNotFoundError } from './errors/account-not-found-error.js'
 
 let inMemoryAccountsRepository: InMemoryAccountsRepository
 let sut: GetAccountBalanceUseCase

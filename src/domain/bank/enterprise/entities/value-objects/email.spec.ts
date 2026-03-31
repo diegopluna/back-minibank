@@ -1,4 +1,4 @@
-import { Email } from './email'
+import { Email } from './email.js'
 
 describe('Email', () => {
   it('should create an email from a valid value', () => {

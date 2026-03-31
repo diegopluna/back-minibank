@@ -1,12 +1,12 @@
-import { Account } from '../../enterprise/entities/account'
-import { AccountsRepository } from '../repositories/accounts-repository'
-import { Either, left, right } from '@/core/either'
-import { CustomersRepository } from '../repositories/customers-repository'
-import { Customer } from '../../enterprise/entities/customer'
-import { Cpf } from '../../enterprise/entities/value-objects/cpf'
-import { Email } from '../../enterprise/entities/value-objects/email'
-import { CPFAlreadyInUse } from './errors/cpf-already-in-use'
-import { EmailAlreadyInUse } from './errors/email-already-in-use'
+import { Account } from '../../enterprise/entities/account.js'
+import { AccountsRepository } from '../repositories/accounts-repository.js'
+import { Either, left, right } from '@/core/either.js'
+import { CustomersRepository } from '../repositories/customers-repository.js'
+import { Customer } from '../../enterprise/entities/customer.js'
+import { Cpf } from '../../enterprise/entities/value-objects/cpf.js'
+import { Email } from '../../enterprise/entities/value-objects/email.js'
+import { CPFAlreadyInUse } from './errors/cpf-already-in-use.js'
+import { EmailAlreadyInUse } from './errors/email-already-in-use.js'
 
 interface OpenAccountUseCaseRequest {
   name: string

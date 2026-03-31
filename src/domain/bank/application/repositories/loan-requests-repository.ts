@@ -1,4 +1,7 @@
-import { LoanRequest, LoanStatus } from '../../enterprise/entities/request-loan'
+import {
+  LoanRequest,
+  LoanStatus,
+} from '../../enterprise/entities/loan-request.js'
 
 export interface FindManyLoanRequestsParams {
   status?: LoanStatus

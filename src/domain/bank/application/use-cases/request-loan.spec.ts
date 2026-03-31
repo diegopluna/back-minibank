@@ -1,10 +1,10 @@
-import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository'
-import { InMemoryLoanRequestsRepository } from 'test/repositories/in-memory-loan-requests-repository'
-import { makeAccount } from 'test/factories/make-account'
-import { RequestLoanUseCase } from './request-loan'
-import { AccountNotFoundError } from './errors/account-not-found-error'
-import { InvalidLoanAmountError } from './errors/invalid-loan-amount-error'
-import { InvalidLoanReasonError } from './errors/invalid-loan-reason-error'
+import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository.js'
+import { InMemoryLoanRequestsRepository } from 'test/repositories/in-memory-loan-requests-repository.js'
+import { makeAccount } from 'test/factories/make-account.js'
+import { RequestLoanUseCase } from './request-loan.js'
+import { AccountNotFoundError } from './errors/account-not-found-error.js'
+import { InvalidLoanAmountError } from './errors/invalid-loan-amount-error.js'
+import { InvalidLoanReasonError } from './errors/invalid-loan-reason-error.js'
 
 let inMemoryAccountsRepository: InMemoryAccountsRepository
 let inMemoryLoanRequestsRepository: InMemoryLoanRequestsRepository

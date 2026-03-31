@@ -1,4 +1,4 @@
-import { Either, left, right } from './either'
+import { Either, left, right } from './either.js'
 
 function doSomething(shouldSuccess: boolean): Either<string, number> {
   if (shouldSuccess) {

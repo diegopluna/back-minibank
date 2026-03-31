@@ -1,10 +1,10 @@
 import { faker } from '@faker-js/faker'
-import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository'
-import { InMemoryTransfersRepository } from 'test/repositories/in-memory-transfers-repository'
-import { makeAccount } from 'test/factories/make-account'
-import { ListAccountTransfersUseCase } from './list-account-transfers'
-import { Transfer } from '../../enterprise/entities/transfer'
-import { AccountNotFoundError } from './errors/account-not-found-error'
+import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository.js'
+import { InMemoryTransfersRepository } from 'test/repositories/in-memory-transfers-repository.js'
+import { makeAccount } from 'test/factories/make-account.js'
+import { ListAccountTransfersUseCase } from './list-account-transfers.js'
+import { Transfer } from '../../enterprise/entities/transfer.js'
+import { AccountNotFoundError } from './errors/account-not-found-error.js'
 
 let inMemoryAccountsRepository: InMemoryAccountsRepository
 let inMemoryTransfersRepository: InMemoryTransfersRepository

@@ -1,8 +1,8 @@
-import { Entity } from '@/core/entities/entity'
-import { UniqueEntityID } from '@/core/entities/unique-entity-id'
-import { Cpf } from './value-objects/cpf'
-import { Email } from './value-objects/email'
-import { Optional } from '@/core/types/optional'
+import { Entity } from '@/core/entities/entity.js'
+import { UniqueEntityID } from '@/core/entities/unique-entity-id.js'
+import { Cpf } from './value-objects/cpf.js'
+import { Email } from './value-objects/email.js'
+import { Optional } from '@/core/types/optional.js'
 
 export interface CustomerProps {
   name: string

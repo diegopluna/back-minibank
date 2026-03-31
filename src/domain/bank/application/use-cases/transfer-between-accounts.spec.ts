@@ -1,12 +1,12 @@
 import { faker } from '@faker-js/faker'
-import { TransferBetweenAccountsUseCase } from './transfer-between-accounts'
-import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository'
-import { InMemoryTransfersRepository } from 'test/repositories/in-memory-transfers-repository'
-import { makeAccount } from 'test/factories/make-account'
-import { InvalidTransferAmountError } from './errors/invalid-transfer-amount-error'
-import { InsufficientBalanceError } from './errors/insufficient-balance-error'
-import { CannotTransferToSameAccountError } from './errors/cannot-transfer-to-same-account-error'
-import { AccountNotFoundError } from './errors/account-not-found-error'
+import { TransferBetweenAccountsUseCase } from './transfer-between-accounts.js'
+import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository.js'
+import { InMemoryTransfersRepository } from 'test/repositories/in-memory-transfers-repository.js'
+import { makeAccount } from 'test/factories/make-account.js'
+import { InvalidTransferAmountError } from './errors/invalid-transfer-amount-error.js'
+import { InsufficientBalanceError } from './errors/insufficient-balance-error.js'
+import { CannotTransferToSameAccountError } from './errors/cannot-transfer-to-same-account-error.js'
+import { AccountNotFoundError } from './errors/account-not-found-error.js'
 
 let inMemoryAccountsRepository: InMemoryAccountsRepository
 let inMemoryTransfersRepository: InMemoryTransfersRepository

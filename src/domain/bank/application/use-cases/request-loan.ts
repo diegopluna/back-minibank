@@ -1,10 +1,10 @@
-import { Either, left, right } from '@/core/either'
-import { AccountsRepository } from '../repositories/accounts-repository'
-import { LoanRequestsRepository } from '../repositories/loan-requests-repository'
-import { LoanRequest } from '../../enterprise/entities/loan-request'
-import { AccountNotFoundError } from './errors/account-not-found-error'
-import { InvalidLoanAmountError } from './errors/invalid-loan-amount-error'
-import { InvalidLoanReasonError } from './errors/invalid-loan-reason-error'
+import { Either, left, right } from '@/core/either.js'
+import { AccountsRepository } from '../repositories/accounts-repository.js'
+import { LoanRequestsRepository } from '../repositories/loan-requests-repository.js'
+import { LoanRequest } from '../../enterprise/entities/loan-request.js'
+import { AccountNotFoundError } from './errors/account-not-found-error.js'
+import { InvalidLoanAmountError } from './errors/invalid-loan-amount-error.js'
+import { InvalidLoanReasonError } from './errors/invalid-loan-reason-error.js'
 
 interface RequestLoanUseCaseRequest {
   accountNumber: number
