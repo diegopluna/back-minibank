@@ -1,7 +1,5 @@
 import { NestFactory } from '@nestjs/core'
 import { AppModule } from './app.module.js'
-import { ConfigService } from '@nestjs/config'
-import { Env } from './env/env.js'
 import { EnvService } from './env/env.service.js'
 
 async function bootstrap() {

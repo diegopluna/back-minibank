@@ -1,7 +1,7 @@
 import { betterAuth } from 'better-auth'
 import { prismaAdapter } from '@better-auth/prisma-adapter'
 import { admin, bearer, username } from 'better-auth/plugins'
-import { PrismaService } from '../prisma/prisma.service.js'
+import { PrismaService } from '../database/prisma/prisma.service.js'
 
 const prisma = new PrismaService()
 
@@ -12,8 +12,30 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: 'postgresql',
   }),
+  user: {
+    additionalFields: {
+      address: {
+        type: 'string',
+        required: false,
+      },
+      cpf: {
+        type: 'string',
+        required: false,
+      },
+    },
+  },
   emailAndPassword: {
     enabled: true,
   },
-  plugins: [bearer()],
+  hooks: {},
+  plugins: [
+    username({
+      minUsernameLength: 1,
+      maxUsernameLength: 20,
+      usernameValidator: (value) => /^\d+$/.test(value),
+      usernameNormalization: false,
+    }),
+    bearer(),
+    admin() as ReturnType<typeof admin>,
+  ],
 })

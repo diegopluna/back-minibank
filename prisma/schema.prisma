@@ -30,6 +30,10 @@ model User {
   sessions        Session[]
   accounts        Account[]
 
+  address      String?
+  cpf          String?
+  bankAccounts BankAccount?
+
   @@unique([email])
   @@unique([username])
   @@map("user")
@@ -82,4 +86,42 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+model BankAccount {
+  id                String            @id @default(uuid())
+  accountNumber     Int               @unique
+  balance           Int
+  customerId        String            @unique
+  customer          User              @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  transfersSent     BankTransfer[]    @relation("bank_transfer_sender")
+  transfersReceived BankTransfer[]    @relation("bank_transfer_receiver")
+  bankLoanRequests  BankLoanRequest[]
+
+  @@map("bank_accounts")
+}
+
+model BankTransfer {
+  id            String @id @default(uuid())
+  fromAccountId String
+  toAccountId   String
+
+  fromAccount BankAccount @relation("bank_transfer_sender", fields: [fromAccountId], references: [id], onDelete: Restrict)
+  toAccount   BankAccount @relation("bank_transfer_receiver", fields: [toAccountId], references: [id], onDelete: Restrict)
+}
+
+model BankLoanRequest {
+  id          String    @id @default(uuid())
+  accountId   String
+  amount      Int
+  reason      String
+  status      String
+  requestedAt DateTime  @default(now())
+  reviewedAt  DateTime?
+
+  account BankAccount @relation(fields: [accountId], references: [id], onDelete: Restrict)
+
+  @@map("bank_loan_requests")
 }
