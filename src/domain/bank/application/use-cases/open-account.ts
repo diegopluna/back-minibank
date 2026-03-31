@@ -52,6 +52,7 @@ export class CreateAccountUseCase {
       customerId: customer.id,
     })
 
+    // Como garantir transacao unica aqui??
     await this.customersRepository.create(customer)
     await this.accountsRepository.create(account)
     return right({ customer, account })
