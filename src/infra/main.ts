@@ -4,9 +4,12 @@ import { ConfigService } from '@nestjs/config'
 import { Env } from './env.js'
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule)
+  const app = await NestFactory.create(AppModule, {
+    bodyParser: false,
+  })
   const configService = app.get<ConfigService<Env, true>>(ConfigService)
   const port = configService.get('PORT', { infer: true })
+
   await app.listen(port)
 }
 void bootstrap()
