@@ -2,7 +2,7 @@ import { UniqueEntityID } from '@/core/entities/unique-entity-id'
 import {
   LoanRequest,
   LoanRequestProps,
-} from '@/domain/bank/enterprise/entities/request-loan'
+} from '@/domain/bank/enterprise/entities/loan-request'
 
 export function makeLoanRequest(override: Partial<LoanRequestProps> = {}) {
   const loanRequest = LoanRequest.create({
