@@ -57,4 +57,4 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 /data
 
-/src/generated/prisma
+/src/infra/generated/prisma
