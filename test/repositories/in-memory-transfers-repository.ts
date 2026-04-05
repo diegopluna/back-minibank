@@ -1,5 +1,5 @@
-import { TransfersRepository } from '@/domain/bank/application/repositories/transfers-repository'
-import { Transfer } from '@/domain/bank/enterprise/entities/transfer'
+import { TransfersRepository } from '@/domain/bank/application/repositories/transfers-repository.js'
+import { Transfer } from '@/domain/bank/enterprise/entities/transfer.js'
 
 export class InMemoryTransfersRepository implements TransfersRepository {
   public items: Transfer[] = []

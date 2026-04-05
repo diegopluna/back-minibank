@@ -37,8 +37,7 @@ describe('List Loan Requests', () => {
       email: Email.create('bruno@example.com'),
     })
 
-    await inMemoryCustomersRepository.create(firstCustomer)
-    await inMemoryCustomersRepository.create(secondCustomer)
+    inMemoryCustomersRepository.items.push(firstCustomer, secondCustomer)
 
     const firstAccount = makeAccount({
       accountNumber: 1,
@@ -105,7 +104,7 @@ describe('List Loan Requests', () => {
       email: Email.create('ana@example.com'),
     })
 
-    await inMemoryCustomersRepository.create(customer)
+    inMemoryCustomersRepository.items.push(customer)
 
     const account = makeAccount({
       accountNumber: 1,

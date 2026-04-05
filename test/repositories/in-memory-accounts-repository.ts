@@ -1,5 +1,5 @@
-import { AccountsRepository } from '@/domain/bank/application/repositories/accounts-repository'
-import { Account } from '@/domain/bank/enterprise/entities/account'
+import { AccountsRepository } from '@/domain/bank/application/repositories/accounts-repository.js'
+import { Account } from '@/domain/bank/enterprise/entities/account.js'
 
 export class InMemoryAccountsRepository implements AccountsRepository {
   public items: Account[] = []

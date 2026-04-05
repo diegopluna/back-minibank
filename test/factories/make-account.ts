@@ -1,8 +1,8 @@
-import { UniqueEntityID } from '@/core/entities/unique-entity-id'
+import { UniqueEntityID } from '@/core/entities/unique-entity-id.js'
 import {
   Account,
   AccountProps,
-} from '@/domain/bank/enterprise/entities/account'
+} from '@/domain/bank/enterprise/entities/account.js'
 import { faker } from '@faker-js/faker'
 
 export function makeAccount(override: Partial<AccountProps> = {}) {

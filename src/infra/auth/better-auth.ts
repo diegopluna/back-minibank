@@ -1,7 +1,8 @@
 import { betterAuth } from 'better-auth'
 import { prismaAdapter } from '@better-auth/prisma-adapter'
-import { admin, bearer, username } from 'better-auth/plugins'
+import { admin, bearer, username, openAPI } from 'better-auth/plugins'
 import { PrismaService } from '../database/prisma/prisma.service.js'
+import { buildBankCustomerDatabaseHooks } from '../http/hooks/sign-up-hook.js'
 
 const prisma = new PrismaService()
 
@@ -21,13 +22,14 @@ export const auth = betterAuth({
       cpf: {
         type: 'string',
         required: false,
+        unique: true,
       },
     },
   },
   emailAndPassword: {
     enabled: true,
   },
-  hooks: {},
+  databaseHooks: buildBankCustomerDatabaseHooks(prisma),
   plugins: [
     username({
       minUsernameLength: 1,
@@ -37,5 +39,6 @@ export const auth = betterAuth({
     }),
     bearer(),
     admin() as ReturnType<typeof admin>,
+    openAPI(),
   ],
 })

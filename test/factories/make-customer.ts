@@ -1,9 +1,9 @@
 import {
   Customer,
   CustomerProps,
-} from '@/domain/bank/enterprise/entities/customer'
-import { Cpf } from '@/domain/bank/enterprise/entities/value-objects/cpf'
-import { Email } from '@/domain/bank/enterprise/entities/value-objects/email'
+} from '@/domain/bank/enterprise/entities/customer.js'
+import { Cpf } from '@/domain/bank/enterprise/entities/value-objects/cpf.js'
+import { Email } from '@/domain/bank/enterprise/entities/value-objects/email.js'
 import { faker } from '@faker-js/faker'
 
 export function makeCustomer(override: Partial<CustomerProps> = {}) {

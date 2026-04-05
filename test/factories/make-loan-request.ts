@@ -1,8 +1,8 @@
-import { UniqueEntityID } from '@/core/entities/unique-entity-id'
+import { UniqueEntityID } from '@/core/entities/unique-entity-id.js'
 import {
   LoanRequest,
   LoanRequestProps,
-} from '@/domain/bank/enterprise/entities/loan-request'
+} from '@/domain/bank/enterprise/entities/loan-request.js'
 
 export function makeLoanRequest(override: Partial<LoanRequestProps> = {}) {
   const loanRequest = LoanRequest.create({

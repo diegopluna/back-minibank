@@ -23,6 +23,14 @@ export class Account extends Entity<AccountProps> {
     return this.props.balance
   }
 
+  get createdAt() {
+    return this.props.createdAt
+  }
+
+  get updatedAt() {
+    return this.props.updatedAt
+  }
+
   private touch() {
     this.props.updatedAt = new Date()
   }
@@ -44,7 +52,7 @@ export class Account extends Entity<AccountProps> {
     const account = new Account(
       {
         ...props,
-        createdAt: new Date(),
+        createdAt: props.createdAt ?? new Date(),
       },
       id,
     )

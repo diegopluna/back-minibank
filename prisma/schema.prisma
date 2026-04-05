@@ -32,10 +32,11 @@ model User {
 
   address      String?
   cpf          String?
-  bankAccounts BankAccount?
+  bankAccounts BankAccount[]
 
   @@unique([email])
   @@unique([username])
+  @@unique([cpf])
   @@map("user")
 }
 
@@ -92,24 +93,28 @@ model BankAccount {
   id                String            @id @default(uuid())
   accountNumber     Int               @unique
   balance           Int
-  customerId        String            @unique
+  customerId        String
   customer          User              @relation(fields: [customerId], references: [id], onDelete: Restrict)
   createdAt         DateTime          @default(now())
   updatedAt         DateTime          @updatedAt
   transfersSent     BankTransfer[]    @relation("bank_transfer_sender")
   transfersReceived BankTransfer[]    @relation("bank_transfer_receiver")
-  bankLoanRequests  BankLoanRequest[]
+  loanRequests      BankLoanRequest[]
 
   @@map("bank_accounts")
 }
 
 model BankTransfer {
-  id            String @id @default(uuid())
+  id            String      @id @default(uuid())
   fromAccountId String
   toAccountId   String
+  amount        Int
+  createdAt     DateTime    @default(now())
 
   fromAccount BankAccount @relation("bank_transfer_sender", fields: [fromAccountId], references: [id], onDelete: Restrict)
   toAccount   BankAccount @relation("bank_transfer_receiver", fields: [toAccountId], references: [id], onDelete: Restrict)
+
+  @@map("bank_transfers")
 }
 
 model BankLoanRequest {
