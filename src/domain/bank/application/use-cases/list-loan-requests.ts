@@ -10,7 +10,7 @@ interface ListLoanRequestsUseCaseRequest {
   status?: LoanStatus
 }
 
-interface LoanRequestView {
+export interface LoanRequestView {
   loanRequestId: string
   accountNumber: number
   customerName: string

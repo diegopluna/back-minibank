@@ -7,7 +7,7 @@ interface ListAccountTransfersUseCaseRequest {
   accountNumber: number
 }
 
-interface TransferView {
+export interface TransferView {
   transferId: string
   direction: 'SENT' | 'RECEIVED'
   otherAccountNumber: number

@@ -8,6 +8,7 @@ import { AuthModule } from '@thallesp/nestjs-better-auth'
 import { auth } from './auth/better-auth.js'
 import { EnvModule } from './env/env.module.js'
 import { SeedManagerService } from './auth/seed-manager.service.js'
+import { BankModule } from './http/bank.module.js'
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { SeedManagerService } from './auth/seed-manager.service.js'
       },
     }),
     EnvModule,
+    BankModule,
   ],
   controllers: [AppController],
   providers: [AppService, PrismaService, SeedManagerService],
