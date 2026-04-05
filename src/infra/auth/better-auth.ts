@@ -34,7 +34,8 @@ export const auth = betterAuth({
     username({
       minUsernameLength: 1,
       maxUsernameLength: 20,
-      usernameValidator: (value) => /^\d+$/.test(value),
+      usernameValidator: (value) =>
+        /^\d+$/.test(value) || value === process.env.MANAGER_USERNAME,
       usernameNormalization: false,
     }),
     bearer(),
