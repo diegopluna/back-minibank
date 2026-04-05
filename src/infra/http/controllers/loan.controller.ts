@@ -12,6 +12,7 @@ import {
   Query,
   UsePipes,
 } from '@nestjs/common'
+import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger'
 import { Roles, Session } from '@thallesp/nestjs-better-auth'
 import { z } from 'zod'
 import type { AppSession } from '../types.js'
@@ -37,6 +38,8 @@ const reviewLoanSchema = z.object({
 
 type ReviewLoanBody = z.infer<typeof reviewLoanSchema>
 
+@ApiTags('Loans')
+@ApiBearerAuth()
 @Controller('api/loans')
 export class LoanController {
   constructor(
@@ -50,6 +53,11 @@ export class LoanController {
 
   @Post()
   @UsePipes(new ZodValidationPipe(requestLoanSchema))
+  @ApiOperation({ summary: 'Solicitar empréstimo' })
+  @ApiBody({ schema: { type: 'object', required: ['amount', 'reason'], properties: { amount: { type: 'integer', example: 50000, description: 'Valor em centavos' }, reason: { type: 'string', example: 'Reforma da casa', description: 'Motivo do empréstimo' } } } })
+  @ApiResponse({ status: 201, description: 'Empréstimo solicitado com sucesso' })
+  @ApiResponse({ status: 400, description: 'Valor ou motivo inválido' })
+  @ApiResponse({ status: 404, description: 'Conta não encontrada' })
   async create(
     @Session() session: AppSession,
     @Body() body: RequestLoanBody,
@@ -82,6 +90,10 @@ export class LoanController {
 
   @Get()
   @Roles(['admin'])
+  @ApiOperation({ summary: 'Listar todas as solicitações de empréstimo (gerente)' })
+  @ApiQuery({ name: 'status', required: false, enum: ['PENDING', 'ACEITO', 'RECUSADO'], description: 'Filtrar por status' })
+  @ApiResponse({ status: 200, description: 'Lista de solicitações de empréstimo' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a gerentes' })
   async list(@Query('status') status?: string) {
     const result = await this.listLoans.execute({
       status: status as LoanStatus | undefined,
@@ -97,6 +109,12 @@ export class LoanController {
   @Patch(':id/review')
   @Roles(['admin'])
   @UsePipes(new ZodValidationPipe(reviewLoanSchema))
+  @ApiOperation({ summary: 'Aprovar ou recusar solicitação de empréstimo (gerente)' })
+  @ApiParam({ name: 'id', description: 'ID da solicitação de empréstimo' })
+  @ApiBody({ schema: { type: 'object', required: ['decision'], properties: { decision: { type: 'string', enum: ['APPROVE', 'REJECT'], description: 'Decisão do gerente' } } } })
+  @ApiResponse({ status: 200, description: 'Empréstimo revisado com sucesso' })
+  @ApiResponse({ status: 404, description: 'Solicitação não encontrada' })
+  @ApiResponse({ status: 409, description: 'Solicitação já foi revisada' })
   async review(@Param('id') id: string, @Body() body: ReviewLoanBody) {
     const result = await this.reviewLoan.execute({
       loanRequestId: id,

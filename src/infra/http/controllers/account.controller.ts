@@ -4,10 +4,13 @@ import {
   Inject,
   NotFoundException,
 } from '@nestjs/common'
+import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger'
 import { Session } from '@thallesp/nestjs-better-auth'
 import type { AppSession } from '../types.js'
 import { GetAccountBalanceUseCase } from '@/domain/bank/application/use-cases/get-account-balance.js'
 
+@ApiTags('Accounts')
+@ApiBearerAuth()
 @Controller('api/accounts')
 export class AccountController {
   constructor(
@@ -16,6 +19,9 @@ export class AccountController {
   ) {}
 
   @Get('balance')
+  @ApiOperation({ summary: 'Consultar saldo da conta do usuário autenticado' })
+  @ApiResponse({ status: 200, description: 'Saldo retornado com sucesso' })
+  @ApiResponse({ status: 404, description: 'Conta não encontrada' })
   async balance(@Session() session: AppSession) {
     const accountNumber = Number(session.user.username)
 

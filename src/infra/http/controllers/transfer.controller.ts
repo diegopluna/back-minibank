@@ -8,6 +8,7 @@ import {
   Post,
   UsePipes,
 } from '@nestjs/common'
+import { ApiBearerAuth, ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger'
 import { Session } from '@thallesp/nestjs-better-auth'
 import { z } from 'zod'
 import type { AppSession } from '../types.js'
@@ -24,6 +25,8 @@ const createTransferSchema = z.object({
 
 type CreateTransferBody = z.infer<typeof createTransferSchema>
 
+@ApiTags('Transfers')
+@ApiBearerAuth()
 @Controller('api/transfers')
 export class TransferController {
   constructor(
@@ -34,6 +37,9 @@ export class TransferController {
   ) {}
 
   @Get()
+  @ApiOperation({ summary: 'Listar transferências enviadas e recebidas' })
+  @ApiResponse({ status: 200, description: 'Lista de transferências' })
+  @ApiResponse({ status: 404, description: 'Conta não encontrada' })
   async list(@Session() session: AppSession) {
     const accountNumber = Number(session.user.username)
 
@@ -48,6 +54,11 @@ export class TransferController {
 
   @Post()
   @UsePipes(new ZodValidationPipe(createTransferSchema))
+  @ApiOperation({ summary: 'Realizar transferência para outra conta MiniBank' })
+  @ApiBody({ schema: { type: 'object', required: ['toAccountNumber', 'amount'], properties: { toAccountNumber: { type: 'integer', example: 2, description: 'Número da conta destino' }, amount: { type: 'integer', example: 1000, description: 'Valor em centavos' } } } })
+  @ApiResponse({ status: 201, description: 'Transferência realizada com sucesso' })
+  @ApiResponse({ status: 400, description: 'Saldo insuficiente ou valor inválido' })
+  @ApiResponse({ status: 404, description: 'Conta destino não encontrada' })
   async create(
     @Session() session: AppSession,
     @Body() body: CreateTransferBody,
