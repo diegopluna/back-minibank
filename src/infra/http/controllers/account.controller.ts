@@ -20,7 +20,7 @@ export class AccountController {
 
   @Get('balance')
   @ApiOperation({ summary: 'Consultar saldo da conta do usuário autenticado' })
-  @ApiResponse({ status: 200, description: 'Saldo retornado com sucesso' })
+  @ApiResponse({ status: 200, description: 'Saldo retornado com sucesso', schema: { type: 'object', properties: { accountNumber: { type: 'integer' }, balance: { type: 'integer' } }, required: ['accountNumber', 'balance'] } })
   @ApiResponse({ status: 404, description: 'Conta não encontrada' })
   async balance(@Session() session: AppSession) {
     const accountNumber = Number(session.user.username)

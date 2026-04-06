@@ -55,7 +55,7 @@ export class LoanController {
   @UsePipes(new ZodValidationPipe(requestLoanSchema))
   @ApiOperation({ summary: 'Solicitar empréstimo' })
   @ApiBody({ schema: { type: 'object', required: ['amount', 'reason'], properties: { amount: { type: 'integer', example: 50000, description: 'Valor em centavos' }, reason: { type: 'string', example: 'Reforma da casa', description: 'Motivo do empréstimo' } } } })
-  @ApiResponse({ status: 201, description: 'Empréstimo solicitado com sucesso' })
+  @ApiResponse({ status: 201, description: 'Empréstimo solicitado com sucesso', schema: { type: 'object', required: ['id', 'amount', 'reason', 'status', 'requestedAt'], properties: { id: { type: 'string' }, amount: { type: 'integer' }, reason: { type: 'string' }, status: { type: 'string' }, requestedAt: { type: 'string', format: 'date-time' } } } })
   @ApiResponse({ status: 400, description: 'Valor ou motivo inválido' })
   @ApiResponse({ status: 404, description: 'Conta não encontrada' })
   async create(
@@ -92,7 +92,7 @@ export class LoanController {
   @Roles(['admin'])
   @ApiOperation({ summary: 'Listar todas as solicitações de empréstimo (gerente)' })
   @ApiQuery({ name: 'status', required: false, enum: ['PENDING', 'ACEITO', 'RECUSADO'], description: 'Filtrar por status' })
-  @ApiResponse({ status: 200, description: 'Lista de solicitações de empréstimo' })
+  @ApiResponse({ status: 200, description: 'Lista de solicitações de empréstimo', schema: { type: 'array', items: { type: 'object', required: ['id', 'accountNumber', 'customerName', 'amount', 'reason', 'status', 'requestedAt'], properties: { id: { type: 'string' }, accountNumber: { type: 'integer' }, customerName: { type: 'string' }, amount: { type: 'integer' }, reason: { type: 'string' }, status: { type: 'string', enum: ['PENDING', 'ACEITO', 'RECUSADO'] }, requestedAt: { type: 'string', format: 'date-time' } } } } })
   @ApiResponse({ status: 403, description: 'Acesso restrito a gerentes' })
   async list(@Query('status') status?: string) {
     const result = await this.listLoans.execute({
@@ -112,7 +112,7 @@ export class LoanController {
   @ApiOperation({ summary: 'Aprovar ou recusar solicitação de empréstimo (gerente)' })
   @ApiParam({ name: 'id', description: 'ID da solicitação de empréstimo' })
   @ApiBody({ schema: { type: 'object', required: ['decision'], properties: { decision: { type: 'string', enum: ['APPROVE', 'REJECT'], description: 'Decisão do gerente' } } } })
-  @ApiResponse({ status: 200, description: 'Empréstimo revisado com sucesso' })
+  @ApiResponse({ status: 200, description: 'Empréstimo revisado com sucesso', schema: { type: 'object', required: ['id', 'status', 'newBalance'], properties: { id: { type: 'string' }, status: { type: 'string' }, newBalance: { type: 'integer' } } } })
   @ApiResponse({ status: 404, description: 'Solicitação não encontrada' })
   @ApiResponse({ status: 409, description: 'Solicitação já foi revisada' })
   async review(@Param('id') id: string, @Body() body: ReviewLoanBody) {

@@ -38,7 +38,7 @@ export class TransferController {
 
   @Get()
   @ApiOperation({ summary: 'Listar transferências enviadas e recebidas' })
-  @ApiResponse({ status: 200, description: 'Lista de transferências' })
+  @ApiResponse({ status: 200, description: 'Lista de transferências', schema: { type: 'object', required: ['transfers'], properties: { transfers: { type: 'array', items: { type: 'object', required: ['transferId', 'direction', 'otherAccountNumber', 'amount', 'occurredAt'], properties: { transferId: { type: 'string' }, direction: { type: 'string', enum: ['SENT', 'RECEIVED'] }, otherAccountNumber: { type: 'integer' }, amount: { type: 'integer' }, occurredAt: { type: 'string', format: 'date-time' } } } } } } })
   @ApiResponse({ status: 404, description: 'Conta não encontrada' })
   async list(@Session() session: AppSession) {
     const accountNumber = Number(session.user.username)
@@ -56,7 +56,7 @@ export class TransferController {
   @UsePipes(new ZodValidationPipe(createTransferSchema))
   @ApiOperation({ summary: 'Realizar transferência para outra conta MiniBank' })
   @ApiBody({ schema: { type: 'object', required: ['toAccountNumber', 'amount'], properties: { toAccountNumber: { type: 'integer', example: 2, description: 'Número da conta destino' }, amount: { type: 'integer', example: 1000, description: 'Valor em centavos' } } } })
-  @ApiResponse({ status: 201, description: 'Transferência realizada com sucesso' })
+  @ApiResponse({ status: 201, description: 'Transferência realizada com sucesso', schema: { type: 'object', required: ['transferId', 'fromBalance', 'toBalance'], properties: { transferId: { type: 'string' }, fromBalance: { type: 'integer' }, toBalance: { type: 'integer' } } } })
   @ApiResponse({ status: 400, description: 'Saldo insuficiente ou valor inválido' })
   @ApiResponse({ status: 404, description: 'Conta destino não encontrada' })
   async create(
