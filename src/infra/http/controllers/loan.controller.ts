@@ -10,7 +10,6 @@ import {
   Patch,
   Post,
   Query,
-  UsePipes,
 } from '@nestjs/common'
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger'
 import { Roles, Session } from '@thallesp/nestjs-better-auth'
@@ -52,7 +51,6 @@ export class LoanController {
   ) {}
 
   @Post()
-  @UsePipes(new ZodValidationPipe(requestLoanSchema))
   @ApiOperation({ summary: 'Solicitar empréstimo' })
   @ApiBody({ schema: { type: 'object', required: ['amount', 'reason'], properties: { amount: { type: 'integer', example: 50000, description: 'Valor em centavos' }, reason: { type: 'string', example: 'Reforma da casa', description: 'Motivo do empréstimo' } } } })
   @ApiResponse({ status: 201, description: 'Empréstimo solicitado com sucesso', schema: { type: 'object', required: ['id', 'amount', 'reason', 'status', 'requestedAt'], properties: { id: { type: 'string' }, amount: { type: 'integer' }, reason: { type: 'string' }, status: { type: 'string' }, requestedAt: { type: 'string', format: 'date-time' } } } })
@@ -60,7 +58,7 @@ export class LoanController {
   @ApiResponse({ status: 404, description: 'Conta não encontrada' })
   async create(
     @Session() session: AppSession,
-    @Body() body: RequestLoanBody,
+    @Body(new ZodValidationPipe(requestLoanSchema)) body: RequestLoanBody,
   ) {
     const accountNumber = Number(session.user.username)
 
@@ -108,14 +106,13 @@ export class LoanController {
 
   @Patch(':id/review')
   @Roles(['admin'])
-  @UsePipes(new ZodValidationPipe(reviewLoanSchema))
   @ApiOperation({ summary: 'Aprovar ou recusar solicitação de empréstimo (gerente)' })
   @ApiParam({ name: 'id', description: 'ID da solicitação de empréstimo' })
   @ApiBody({ schema: { type: 'object', required: ['decision'], properties: { decision: { type: 'string', enum: ['APPROVE', 'REJECT'], description: 'Decisão do gerente' } } } })
   @ApiResponse({ status: 200, description: 'Empréstimo revisado com sucesso', schema: { type: 'object', required: ['id', 'status', 'newBalance'], properties: { id: { type: 'string' }, status: { type: 'string' }, newBalance: { type: 'integer' } } } })
   @ApiResponse({ status: 404, description: 'Solicitação não encontrada' })
   @ApiResponse({ status: 409, description: 'Solicitação já foi revisada' })
-  async review(@Param('id') id: string, @Body() body: ReviewLoanBody) {
+  async review(@Param('id') id: string, @Body(new ZodValidationPipe(reviewLoanSchema)) body: ReviewLoanBody) {
     const result = await this.reviewLoan.execute({
       loanRequestId: id,
       decision: body.decision,

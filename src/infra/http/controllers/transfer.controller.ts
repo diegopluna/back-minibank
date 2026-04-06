@@ -6,7 +6,6 @@ import {
   Inject,
   NotFoundException,
   Post,
-  UsePipes,
 } from '@nestjs/common'
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger'
 import { Session } from '@thallesp/nestjs-better-auth'
@@ -53,7 +52,6 @@ export class TransferController {
   }
 
   @Post()
-  @UsePipes(new ZodValidationPipe(createTransferSchema))
   @ApiOperation({ summary: 'Realizar transferência para outra conta MiniBank' })
   @ApiBody({ schema: { type: 'object', required: ['toAccountNumber', 'amount'], properties: { toAccountNumber: { type: 'integer', example: 2, description: 'Número da conta destino' }, amount: { type: 'integer', example: 1000, description: 'Valor em centavos' } } } })
   @ApiResponse({ status: 201, description: 'Transferência realizada com sucesso', schema: { type: 'object', required: ['transferId', 'fromBalance', 'toBalance'], properties: { transferId: { type: 'string' }, fromBalance: { type: 'integer' }, toBalance: { type: 'integer' } } } })
@@ -61,7 +59,7 @@ export class TransferController {
   @ApiResponse({ status: 404, description: 'Conta destino não encontrada' })
   async create(
     @Session() session: AppSession,
-    @Body() body: CreateTransferBody,
+    @Body(new ZodValidationPipe(createTransferSchema)) body: CreateTransferBody,
   ) {
     const fromAccountNumber = Number(session.user.username)
 

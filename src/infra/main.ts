@@ -8,6 +8,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     bodyParser: false,
   })
+
   const envService = app.get(EnvService)
   const port = envService.get('PORT')
 
