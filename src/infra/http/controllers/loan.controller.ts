@@ -101,7 +101,15 @@ export class LoanController {
       throw new NotFoundException(result.value.message)
     }
 
-    return result.value
+    return result.value.loans.map((loan) => ({
+      id: loan.loanRequestId,
+      accountNumber: loan.accountNumber,
+      customerName: loan.customerName,
+      amount: loan.amount,
+      reason: loan.reason,
+      status: loan.status,
+      requestedAt: loan.requestedAt,
+    }))
   }
 
   @Patch(':id/review')
