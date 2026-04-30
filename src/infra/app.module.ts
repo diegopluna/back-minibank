@@ -9,6 +9,7 @@ import { auth } from './auth/better-auth.js'
 import { EnvModule } from './env/env.module.js'
 import { SeedManagerService } from './auth/seed-manager.service.js'
 import { BankModule } from './http/bank.module.js'
+import { QueueModule } from './queue/queue.module.js'
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { BankModule } from './http/bank.module.js'
       },
     }),
     EnvModule,
+    QueueModule,
     BankModule,
   ],
   controllers: [AppController],

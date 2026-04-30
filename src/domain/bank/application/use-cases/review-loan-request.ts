@@ -5,6 +5,7 @@ import { LoanRequest } from '../../enterprise/entities/loan-request.js'
 import { AccountNotFoundError } from './errors/account-not-found-error.js'
 import { LoanRequestAlreadyReviewedError } from './errors/loan-request-already-reviewed-error.js'
 import { LoanRequestNotFoundError } from './errors/loan-request-not-found-error.js'
+import { TransactionManager } from '../gateways/transaction-manager.js'
 
 interface ReviewLoanRequestUseCaseRequest {
   loanRequestId: string
@@ -25,6 +26,7 @@ export class ReviewLoanRequestUseCase {
   constructor(
     private loanRequestsRepository: LoanRequestsRepository,
     private accountsRepository: AccountsRepository,
+    private transactionManager: TransactionManager,
   ) {}
 
   async execute({
@@ -55,12 +57,14 @@ export class ReviewLoanRequestUseCase {
 
       account.credit(loanRequest.amount)
 
-      await this.loanRequestsRepository.save(loanRequest)
-      await this.accountsRepository.save(account)
+      return this.transactionManager.runInTransaction(async () => {
+        await this.loanRequestsRepository.save(loanRequest)
+        await this.accountsRepository.save(account)
 
-      return right({
-        loanRequest,
-        newBalance: account.balance,
+        return right({
+          loanRequest,
+          newBalance: account.balance,
+        })
       })
     }
 

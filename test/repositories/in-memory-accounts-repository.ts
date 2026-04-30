@@ -21,6 +21,10 @@ export class InMemoryAccountsRepository implements AccountsRepository {
     )
   }
 
+  async findByAccountNumberForUpdate(accountNumber: number) {
+    return this.findByAccountNumber(accountNumber)
+  }
+
   async findById(id: string) {
     return this.items.find((item) => item.id.toString() === id) ?? null
   }

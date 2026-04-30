@@ -2,12 +2,13 @@ import { CustomersRepository } from '@/domain/bank/application/repositories/cust
 import { Customer } from '@/domain/bank/enterprise/entities/customer.js'
 import { PrismaCustomerMapper } from '../mappers/prisma-customer-mapper.js'
 import { PrismaService } from '../prisma.service.js'
+import { getClient } from '../prisma-transaction-manager.js'
 
 export class PrismaCustomersRepository implements CustomersRepository {
   constructor(private prisma: PrismaService) {}
 
   async findById(id: string): Promise<Customer | null> {
-    const user = await this.prisma.user.findUnique({
+    const user = await getClient(this.prisma).user.findUnique({
       where: { id },
     })
 
@@ -19,7 +20,7 @@ export class PrismaCustomersRepository implements CustomersRepository {
   }
 
   async findByCpf(cpf: string): Promise<Customer | null> {
-    const user = await this.prisma.user.findUnique({
+    const user = await getClient(this.prisma).user.findUnique({
       where: { cpf },
     })
 
@@ -31,7 +32,7 @@ export class PrismaCustomersRepository implements CustomersRepository {
   }
 
   async findByEmail(email: string): Promise<Customer | null> {
-    const user = await this.prisma.user.findUnique({
+    const user = await getClient(this.prisma).user.findUnique({
       where: { email },
     })
 
@@ -43,7 +44,7 @@ export class PrismaCustomersRepository implements CustomersRepository {
   }
 
   async findByAccountNumber(accountNumber: number): Promise<Customer | null> {
-    const user = await this.prisma.user.findUnique({
+    const user = await getClient(this.prisma).user.findUnique({
       where: { username: String(accountNumber) },
     })
 

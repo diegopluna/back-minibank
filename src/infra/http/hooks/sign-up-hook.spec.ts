@@ -1,6 +1,8 @@
 import { PrismaService } from '@/infra/database/prisma/prisma.service.js'
 import { buildBankCustomerDatabaseHooks } from './sign-up-hook.js'
 import { vi } from 'vitest'
+import type { Queue } from 'bullmq'
+import type { CreateBankAccountJobData } from '@/infra/queue/jobs/create-bank-account.job.js'
 
 describe('bank customer database hooks', () => {
   it('assigns the next account number as username for customer users', async () => {
@@ -11,7 +13,11 @@ describe('bank customer database hooks', () => {
       },
     } as unknown as PrismaService
 
-    const hooks = buildBankCustomerDatabaseHooks(prisma)
+    const queue = {
+      add: vi.fn(),
+    } as unknown as Queue<CreateBankAccountJobData>
+
+    const hooks = buildBankCustomerDatabaseHooks(prisma, queue)
     const result = await hooks.user.create.before({
       id: 'user-1',
       name: 'Ana Souza',
@@ -30,18 +36,19 @@ describe('bank customer database hooks', () => {
     })
   })
 
-  it('creates a bank account after the customer user is created', async () => {
+  it('enqueues a create bank account job after the customer user is created', async () => {
     const prisma = {
       bankAccount: {
-        findFirst: vi
-          .fn()
-          .mockResolvedValueOnce(null)
-          .mockResolvedValueOnce({ accountNumber: 41 }),
-        create: vi.fn().mockResolvedValue(undefined),
+        findFirst: vi.fn().mockResolvedValue({ accountNumber: 41 }),
+        create: vi.fn(),
       },
     } as unknown as PrismaService
 
-    const hooks = buildBankCustomerDatabaseHooks(prisma)
+    const queue = {
+      add: vi.fn().mockResolvedValue(undefined),
+    } as unknown as Queue<CreateBankAccountJobData>
+
+    const hooks = buildBankCustomerDatabaseHooks(prisma, queue)
 
     await hooks.user.create.after({
       id: 'user-1',
@@ -55,13 +62,11 @@ describe('bank customer database hooks', () => {
       address: 'Rua A, 123',
     })
 
-    expect(prisma.bankAccount.create).toHaveBeenCalledWith({
-      data: expect.objectContaining({
-        accountNumber: 42,
-        balance: 5000,
-        customerId: 'user-1',
-      }),
+    expect(queue.add).toHaveBeenCalledWith('create-bank-account', {
+      userId: 'user-1',
+      accountNumber: 42,
     })
+    expect(prisma.bankAccount.create).not.toHaveBeenCalled()
   })
 
   it('ignores non-customer users', async () => {
@@ -72,7 +77,11 @@ describe('bank customer database hooks', () => {
       },
     } as unknown as PrismaService
 
-    const hooks = buildBankCustomerDatabaseHooks(prisma)
+    const queue = {
+      add: vi.fn(),
+    } as unknown as Queue<CreateBankAccountJobData>
+
+    const hooks = buildBankCustomerDatabaseHooks(prisma, queue)
 
     await expect(
       hooks.user.create.before({
@@ -96,7 +105,7 @@ describe('bank customer database hooks', () => {
       }),
     ).resolves.toBeUndefined()
 
-    expect(prisma.bankAccount.findFirst).not.toHaveBeenCalled()
+    expect(queue.add).not.toHaveBeenCalled()
     expect(prisma.bankAccount.create).not.toHaveBeenCalled()
   })
 })

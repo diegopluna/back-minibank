@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common'
 import { DatabaseModule } from '../database/database.module.js'
 import { PrismaService } from '../database/prisma/prisma.service.js'
+import type { TransactionManager } from '@/domain/bank/application/gateways/transaction-manager.js'
 
 import { PrismaAccountsRepository } from '../database/prisma/repositories/prisma-accounts-repository.js'
 import { PrismaTransfersRepository } from '../database/prisma/repositories/prisma-transfers-repository.js'
@@ -57,8 +58,14 @@ import { LoanController } from './controllers/loan.controller.js'
       useFactory: (
         accounts: PrismaAccountsRepository,
         transfers: PrismaTransfersRepository,
-      ) => new TransferBetweenAccountsUseCase(accounts, transfers),
-      inject: ['AccountsRepository', 'TransfersRepository'],
+        transactionManager: TransactionManager,
+      ) =>
+        new TransferBetweenAccountsUseCase(
+          accounts,
+          transfers,
+          transactionManager,
+        ),
+      inject: ['AccountsRepository', 'TransfersRepository', 'TransactionManager'],
     },
     {
       provide: 'ListAccountTransfersUseCase',
@@ -81,8 +88,9 @@ import { LoanController } from './controllers/loan.controller.js'
       useFactory: (
         loans: PrismaLoanRequestsRepository,
         accounts: PrismaAccountsRepository,
-      ) => new ReviewLoanRequestUseCase(loans, accounts),
-      inject: ['LoanRequestsRepository', 'AccountsRepository'],
+        transactionManager: TransactionManager,
+      ) => new ReviewLoanRequestUseCase(loans, accounts, transactionManager),
+      inject: ['LoanRequestsRepository', 'AccountsRepository', 'TransactionManager'],
     },
     {
       provide: 'ListLoanRequestsUseCase',

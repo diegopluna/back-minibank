@@ -25,7 +25,10 @@ export class AccountController {
   async balance(@Session() session: AppSession) {
     const accountNumber = Number(session.user.username)
 
-    const result = await this.getBalance.execute({ accountNumber })
+    const result = await this.getBalance.execute({
+      accountNumber,
+      customerId: session.user.id,
+    })
 
     if (result.isLeft()) {
       throw new NotFoundException(result.value.message)

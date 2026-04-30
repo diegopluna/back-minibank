@@ -1,10 +1,21 @@
 import { betterAuth } from 'better-auth'
 import { prismaAdapter } from '@better-auth/prisma-adapter'
 import { admin, bearer, username, openAPI } from 'better-auth/plugins'
+import { Queue } from 'bullmq'
 import { PrismaService } from '../database/prisma/prisma.service.js'
 import { buildBankCustomerDatabaseHooks } from '../http/hooks/sign-up-hook.js'
+import {
+  CREATE_BANK_ACCOUNT_QUEUE,
+  type CreateBankAccountJobData,
+} from '../queue/jobs/create-bank-account.job.js'
 
 const prisma = new PrismaService()
+const createBankAccountQueue = new Queue<CreateBankAccountJobData>(
+  CREATE_BANK_ACCOUNT_QUEUE,
+  {
+    connection: { url: process.env.REDIS_URL || 'redis://localhost:6379' },
+  },
+)
 
 export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
@@ -29,7 +40,7 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
-  databaseHooks: buildBankCustomerDatabaseHooks(prisma),
+  databaseHooks: buildBankCustomerDatabaseHooks(prisma, createBankAccountQueue),
   plugins: [
     username({
       minUsernameLength: 1,

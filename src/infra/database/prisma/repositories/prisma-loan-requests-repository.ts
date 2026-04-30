@@ -5,18 +5,19 @@ import {
 import { LoanRequest } from '@/domain/bank/enterprise/entities/loan-request.js'
 import { PrismaLoanRequestMapper } from '../mappers/prisma-loan-request-mapper.js'
 import { PrismaService } from '../prisma.service.js'
+import { getClient } from '../prisma-transaction-manager.js'
 
 export class PrismaLoanRequestsRepository implements LoanRequestsRepository {
   constructor(private prisma: PrismaService) {}
 
   async create(loanRequest: LoanRequest): Promise<void> {
-    await this.prisma.bankLoanRequest.create({
+    await getClient(this.prisma).bankLoanRequest.create({
       data: PrismaLoanRequestMapper.toPrisma(loanRequest),
     })
   }
 
   async save(loanRequest: LoanRequest): Promise<void> {
-    await this.prisma.bankLoanRequest.update({
+    await getClient(this.prisma).bankLoanRequest.update({
       where: { id: loanRequest.id.toString() },
       data: {
         status: loanRequest.status,
@@ -26,7 +27,7 @@ export class PrismaLoanRequestsRepository implements LoanRequestsRepository {
   }
 
   async findById(id: string): Promise<LoanRequest | null> {
-    const loanRequest = await this.prisma.bankLoanRequest.findUnique({
+    const loanRequest = await getClient(this.prisma).bankLoanRequest.findUnique({
       where: { id },
     })
 
@@ -38,7 +39,7 @@ export class PrismaLoanRequestsRepository implements LoanRequestsRepository {
   }
 
   async findMany(params?: FindManyLoanRequestsParams): Promise<LoanRequest[]> {
-    const loanRequests = await this.prisma.bankLoanRequest.findMany({
+    const loanRequests = await getClient(this.prisma).bankLoanRequest.findMany({
       where: params?.status ? { status: params.status } : undefined,
       orderBy: { requestedAt: 'desc' },
     })

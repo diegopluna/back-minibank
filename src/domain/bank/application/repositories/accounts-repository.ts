@@ -5,5 +5,6 @@ export interface AccountsRepository {
   save(account: Account): Promise<void>
   findById(id: string): Promise<Account | null>
   findByAccountNumber(accountNumber: number): Promise<Account | null>
+  findByAccountNumberForUpdate(accountNumber: number): Promise<Account | null>
   getNextAccountNumber(): Promise<number>
 }

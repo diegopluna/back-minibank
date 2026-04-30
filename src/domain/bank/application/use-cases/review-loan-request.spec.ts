@@ -1,5 +1,6 @@
 import { InMemoryAccountsRepository } from 'test/repositories/in-memory-accounts-repository.js'
 import { InMemoryLoanRequestsRepository } from 'test/repositories/in-memory-loan-requests-repository.js'
+import { InMemoryTransactionManager } from 'test/repositories/in-memory-transaction-manager.js'
 import { makeAccount } from 'test/factories/make-account.js'
 import { makeLoanRequest } from 'test/factories/make-loan-request.js'
 import { ReviewLoanRequestUseCase } from './review-loan-request.js'
@@ -8,15 +9,18 @@ import { LoanRequestAlreadyReviewedError } from './errors/loan-request-already-r
 
 let inMemoryAccountsRepository: InMemoryAccountsRepository
 let inMemoryLoanRequestsRepository: InMemoryLoanRequestsRepository
+let inMemoryTransactionManager: InMemoryTransactionManager
 let sut: ReviewLoanRequestUseCase
 
 describe('Review Loan Request', () => {
   beforeEach(() => {
     inMemoryAccountsRepository = new InMemoryAccountsRepository()
     inMemoryLoanRequestsRepository = new InMemoryLoanRequestsRepository()
+    inMemoryTransactionManager = new InMemoryTransactionManager()
     sut = new ReviewLoanRequestUseCase(
       inMemoryLoanRequestsRepository,
       inMemoryAccountsRepository,
+      inMemoryTransactionManager,
     )
   })
 

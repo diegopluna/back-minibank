@@ -1,4 +1,9 @@
 import type { PrismaService } from '../../database/prisma/prisma.service.js'
+import type { Queue } from 'bullmq'
+import {
+  CREATE_BANK_ACCOUNT_QUEUE,
+  type CreateBankAccountJobData,
+} from '../../queue/jobs/create-bank-account.job.js'
 
 export interface BetterAuthUserRecord {
   id: string
@@ -20,7 +25,10 @@ async function getNextAccountNumber(prisma: PrismaService) {
   return lastAccount ? lastAccount.accountNumber + 1 : 1
 }
 
-export function buildBankCustomerDatabaseHooks(prisma: PrismaService) {
+export function buildBankCustomerDatabaseHooks(
+  prisma: PrismaService,
+  queue: Queue<CreateBankAccountJobData>,
+) {
   return {
     user: {
       create: {
@@ -43,20 +51,9 @@ export function buildBankCustomerDatabaseHooks(prisma: PrismaService) {
             return
           }
 
-          const existingAccount = await prisma.bankAccount.findFirst({
-            where: { customerId: user.id },
-          })
-
-          if (existingAccount) {
-            return
-          }
-
-          await prisma.bankAccount.create({
-            data: {
-              accountNumber: Number(user.username),
-              balance: 5000,
-              customerId: user.id,
-            },
+          await queue.add(CREATE_BANK_ACCOUNT_QUEUE, {
+            userId: user.id,
+            accountNumber: Number(user.username),
           })
         },
       },
