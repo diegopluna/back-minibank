@@ -89,8 +89,8 @@ export class LoanController {
   @Get()
   @Roles(['admin'])
   @ApiOperation({ summary: 'Listar todas as solicitações de empréstimo (gerente)' })
-  @ApiQuery({ name: 'status', required: false, enum: ['PENDING', 'ACEITO', 'RECUSADO'], description: 'Filtrar por status' })
-  @ApiResponse({ status: 200, description: 'Lista de solicitações de empréstimo', schema: { type: 'array', items: { type: 'object', required: ['id', 'accountNumber', 'customerName', 'amount', 'reason', 'status', 'requestedAt'], properties: { id: { type: 'string' }, accountNumber: { type: 'integer' }, customerName: { type: 'string' }, amount: { type: 'integer' }, reason: { type: 'string' }, status: { type: 'string', enum: ['PENDING', 'ACEITO', 'RECUSADO'] }, requestedAt: { type: 'string', format: 'date-time' } } } } })
+  @ApiQuery({ name: 'status', required: false, enum: ['PENDING', 'APPROVED', 'REJECTED'], description: 'Filtrar por status' })
+  @ApiResponse({ status: 200, description: 'Lista de solicitações de empréstimo', schema: { type: 'array', items: { type: 'object', required: ['id', 'accountNumber', 'customerName', 'amount', 'reason', 'status', 'requestedAt'], properties: { id: { type: 'string' }, accountNumber: { type: 'integer' }, customerName: { type: 'string' }, amount: { type: 'integer' }, reason: { type: 'string' }, status: { type: 'string', enum: ['PENDING', 'APPROVED', 'REJECTED'] }, requestedAt: { type: 'string', format: 'date-time' } } } } })
   @ApiResponse({ status: 403, description: 'Acesso restrito a gerentes' })
   async list(@Query('status') status?: string) {
     const result = await this.listLoans.execute({
